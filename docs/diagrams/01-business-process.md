@@ -8,17 +8,20 @@ Last reviewed: 2026-11-28 · commit `82d10e5`
 
 ```mermaid
 flowchart LR
-  OWNER["owner แก้ lib/legal.ts (5 รายการ)"] --> MAIN["push main + CI"]
-  MAIN --> DEPLOY["Vercel deploy [ต้องยืนยัน: PRODUCT.md ว่า CLI, ไม่มี Git link]"]
+  OWNER["owner แก้ lib/legal.ts (5 รายการ)"] --> MAIN["push main"]
+  MAIN --> CI["GitHub Actions CI (ไม่มีขั้น deploy)"]
+  MAIN -.->|"push ไม่ deploy (PRODUCT.md: ไม่มี Git link) [ต้องยืนยัน สถานะปัจจุบัน]"| NOAUTO["ไม่มี deploy อัตโนมัติ"]
+  CLIDEP["coordinator สั่ง Vercel CLI deploy แยกต่างหาก"] --> PROD["production legal.bookchaowalit.com"]
   VISITOR["ผู้เยี่ยมชม เปิด /"] --> VIEW["entries-view: รายการจาก lib/legal.ts"]
   VIEW --> SEARCH["ค้นหา title/meaning/family (ไม่สนตัวพิมพ์, ตัดช่องว่าง)"]
   VIEW --> FILTER["กรองกลุ่ม: all, contracts, process, privacy, creative work, business"]
-  SEARCH --> PICK["รายการที่เปิดอยู่ถูกซ่อน = เปิดรายการแรกที่เห็น"]
-  FILTER --> PICK
-  PICK -->|"ไม่มีรายการตรง"| NONE["แจ้งว่าไม่มีรายการเปิดอยู่"]
-  PICK --> DETAIL["แสดง meaning, document touchpoint, next question + ข้อความ: general orientation, not legal advice"]
+  SEARCH --> DETAIL["แสดงทุกรายการที่ตรง พร้อม meaning, document touchpoint, next question ทันที (ไม่มีสถานะเลือกรายการ) + ข้อความ: general orientation, not legal advice"]
+  FILTER --> DETAIL
+  SEARCH -->|"ไม่มีรายการตรง"| NONE["No entries match + ปุ่ม Show all entries"]
+  FILTER -->|"ไม่มีรายการตรง"| NONE
   VISITOR --> MORE["/more-projects : redirect ถาวรไป bookchaowalit.com"]
-  VIEW -->|"error ฝั่ง browser"| SENTRY["Sentry (errors only, scrub PII) ถ้ามี DSN"]
+  VIEW -->|"error ฝั่ง browser"| SENTRY["Sentry ถ้ามี DSN: ตัด request/user/breadcrumbs/extra ก่อนส่ง (errors only)"]
+  SRVERR["error ระหว่างประมวลผลคำขอฝั่ง server (onRequestError)"] --> SENTRY
 ```
 
 Sources: `lib/legal.ts`, `components/entries-view.tsx`, `app/page.tsx`, `lib/sentry.ts`, `next.config.ts`, `PRODUCT.md`
