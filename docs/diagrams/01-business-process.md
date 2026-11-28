@@ -10,8 +10,8 @@ Last reviewed: 2026-11-28 · commit `82d10e5`
 flowchart LR
   OWNER["owner แก้ lib/legal.ts (5 รายการ)"] --> MAIN["push main"]
   MAIN --> CI["GitHub Actions CI (ไม่มีขั้น deploy)"]
-  MAIN -.->|"push ไม่ deploy (PRODUCT.md: ไม่มี Git link) [ต้องยืนยัน สถานะปัจจุบัน]"| NOAUTO["ไม่มี deploy อัตโนมัติ"]
-  CLIDEP["coordinator สั่ง Vercel CLI deploy แยกต่างหาก"] --> PROD["production legal.bookchaowalit.com"]
+  MAIN -.->|"แยกจาก CI (Vercel Git ไม่ผ่าน CI)"| VGIT["Vercel Git link deploy push ไป main (ตรวจ 2026-11-28): production = 82d10e5, main HEAD 127b687 นำหน้าเฉพาะ docs/"]
+  VGIT --> PROD["production legal.bookchaowalit.com"]
   VISITOR["ผู้เยี่ยมชม เปิด /"] --> VIEW["entries-view: รายการจาก lib/legal.ts"]
   VIEW --> SEARCH["ค้นหา title/meaning/family (ไม่สนตัวพิมพ์, ตัดช่องว่าง)"]
   VIEW --> FILTER["กรองกลุ่ม: all, contracts, process, privacy, creative work, business"]
@@ -43,8 +43,8 @@ Sources: `PRODUCT.md` (owner action D9: connect Vercel Git to this repository)
 
 | ID | As-Is → To-Be | Status | Owner | Evidence |
 |---|---|---|---|---|
-| G1 | Vercel project ไม่มี Git link, deploy ด้วย CLI (ณ 2026-10-23) → เชื่อม Vercel Git กับ repo นี้ | decide | owner | `PRODUCT.md` §Live URL and deploy state (owner action D9) [ต้องยืนยัน: สถานะปัจจุบัน] |
+| G1 | Vercel project ไม่มี Git link, deploy ด้วย CLI (ณ 2026-10-23) → เชื่อม Vercel Git กับ repo นี้ | done | owner | `PRODUCT.md` §Live URL and deploy state (owner action D9); Vercel API 2026-11-28: project `bookchaowalit-legal-frontend` Git link → `bookchaowalit-website/education-legal-web`, production branch `main` |
 
 ## Open questions
 
-- Vercel project `bookchaowalit-legal-frontend` มี Git link แล้วหรือยัง
+- ไม่มีคำถามค้างเรื่อง Vercel Git link: ตรวจผ่าน Vercel API แล้ว 2026-11-28 (ดู G1)
