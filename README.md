@@ -4,7 +4,7 @@ A small plain-language legal orientation index: five self-authored entries (cont
 work, business). Search them, filter by topic family, and open one to read its meaning, a document touchpoint and the
 next question to ask. Educational information only, not legal advice and not attorney reviewed.
 
-Live: https://legal.bookchaowalit.com (deployed by Vercel CLI; it lags `main`, see `PRODUCT.md`).
+Live: https://legal.bookchaowalit.com (deployed by Vercel Git on push to `main`, see `PRODUCT.md`).
 
 ## What it does not do
 

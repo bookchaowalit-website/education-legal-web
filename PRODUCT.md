@@ -31,10 +31,9 @@ Someone who wants to get oriented on a legal topic before asking a qualified pro
 ## Live URL and deploy state
 
 - Live: https://legal.bookchaowalit.com (HTTP 200 on 2026-10-23).
-- The Vercel project `bookchaowalit-legal-frontend` has no Git link, so a push to `main` does not deploy. Last
-  production deploy: 2026-10-08, commit 87da82a (Vercel CLI), which predates the next 16.4.2 patch on `main`. The live
-  site lags `main` (no Sentry, no fixes) until the coordinator deploys it or the owner connects Vercel Git to this
-  repository (owner action D9).
+- The Vercel project `bookchaowalit-legal-frontend` is Git-linked to this repository with production branch `main`, so
+  a push to `main` deploys (verified 2026-11-28 via the Vercel API). On that date production was 82d10e5 via Vercel
+  Git; main HEAD 127b687 is ahead only by docs/ commits. CI and the Vercel deploy run separately.
 - `NEXT_PUBLIC_SENTRY_DSN` is set on the Vercel project (Sentry project `education-legal-web`, org `personal-yu0`).
 
 ## Boundaries
